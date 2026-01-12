@@ -10,7 +10,7 @@ export interface Motif {
   name: string;
   description: string;
   culture: Culture;
-  previewUrl: string;
+  previewUrl?: string;
   imageData?: string; // Base64 data for custom motifs
   isCustom?: boolean; // Flag to identify user-uploaded motifs
 }

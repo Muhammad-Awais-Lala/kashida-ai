@@ -23,6 +23,10 @@ const MotifCard: React.FC<MotifCardProps> = ({ motif, isSelected, onSelect }) =>
     ? 'border-amber-600 ring-4 ring-amber-100/50 shadow-2xl shadow-amber-900/20' 
     : (isChina ? 'border-blue-600 ring-4 ring-blue-100/50 shadow-2xl shadow-blue-900/20' : 'border-amber-900 ring-4 ring-amber-100/50 shadow-2xl shadow-amber-900/20');
 
+  const initials = motif.name
+    ? motif.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase()
+    : '';
+
   return (
     <div className={`relative transition-all duration-300 ${isHovered ? 'z-50' : 'z-10'}`}>
       <button
@@ -37,13 +41,31 @@ const MotifCard: React.FC<MotifCardProps> = ({ motif, isSelected, onSelect }) =>
       >
         {/* Detail Zoom Image Layer */}
         <div className="absolute inset-0 overflow-hidden bg-gray-100">
-           <img 
-            src={motif.previewUrl} 
-            alt={motif.name}
-            className={`w-full h-full object-cover transition-transform duration-[2000ms] ease-out ${
-              isHovered ? 'scale-150 rotate-2' : 'scale-100'
-            }`}
-           />
+           {motif.previewUrl ? (
+             <img
+               src={motif.previewUrl}
+               alt={motif.name}
+               className={`w-full h-full object-cover transition-transform duration-[2000ms] ease-out ${
+                 isHovered ? 'scale-150 rotate-2' : 'scale-100'
+               }`}
+             />
+           ) : (
+             <div className={`w-full h-full flex flex-col items-center justify-center gap-2 ${isPakistan ? 'bg-amber-50' : isChina ? 'bg-blue-50' : 'bg-gray-50'}`}>
+               <div className={`w-20 h-20 rounded-lg flex items-center justify-center shadow-inner ${isPakistan ? 'bg-amber-100' : isChina ? 'bg-blue-100' : 'bg-gray-100'}`}>
+                 <span className={`font-serif text-2xl font-extrabold ${isPakistan ? 'text-amber-800' : isChina ? 'text-blue-800' : 'text-gray-700'}`}>
+                   {initials}
+                 </span>
+               </div>
+               <div className="text-center px-3">
+                 <div className={`font-serif text-sm font-bold leading-tight ${isPakistan ? 'text-amber-900' : isChina ? 'text-blue-900' : 'text-gray-800'}`}>
+                   {motif.name}
+                 </div>
+                 <div className="text-[9px] uppercase tracking-widest text-gray-400 mt-1">
+                   {motif.isCustom ? 'Artisan Data' : motif.culture}
+                 </div>
+               </div>
+             </div>
+           )}
            {/* Gradient Scrim */}
            <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500 ${isHovered || isSelected ? 'opacity-100' : 'opacity-40'}`} />
         </div>
@@ -56,7 +78,7 @@ const MotifCard: React.FC<MotifCardProps> = ({ motif, isSelected, onSelect }) =>
               {motif.isCustom ? 'Dataset' : motif.culture}
             </span>
             <span className="font-serif text-sm font-bold text-white drop-shadow-md leading-tight truncate w-full">
-              {motif.name}
+              {/* {motif.name} */}
             </span>
           </div>
         </div>

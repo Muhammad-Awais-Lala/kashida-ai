@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from "@google/genai";
 import { Culture, GenerationConfig, Motif } from "../types";
 import { MOTIFS } from "../constants";
